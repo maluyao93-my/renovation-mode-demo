@@ -129,10 +129,10 @@ body{background:#eef1f5}.layout{max-width:1460px;display:grid;grid-template-colu
 .quickmanage{padding:0 16px 24px}
 .quickmanage .livingsection{margin:14px 0 8px}
 .quickmanage .homesquares{grid-template-columns:repeat(4,1fr);gap:8px}
-.quickmanage .homesquares button{height:64px;padding:8px 4px;gap:6px;justify-content:center;flex-direction:column;background:#F7F7F7;color:#333;border-radius:10px;cursor:grab}
+.quickmanage .homesquares button{height:64px;padding:8px 4px;gap:6px;justify-content:center;flex-direction:column;background:#fff;border:1px solid #ECECEC;color:#333;border-radius:10px;cursor:grab}
 .quickmanage .homesquares i{font-size:18px}
 .quickmanage .homesquares strong{font-size:12px;line-height:17px;white-space:nowrap}
-.quickmanage .homesquares button.sel{background:#fff;box-shadow:0 6px 16px #22334426;transform:scale(1.06)}
+.quickmanage .homesquares button.sel{background:#fff;border-color:#fff;box-shadow:0 6px 16px #22334426;transform:scale(1.06)}
 .homesquares i{color:#666;line-height:0}
 .homesquares i svg{width:20px;height:20px;fill:currentColor;display:block;margin:0 auto}
 .dragging{opacity:.92;transform:scale(1.08);box-shadow:0 10px 22px #22334433}
@@ -346,7 +346,7 @@ h+=`<div class="help">${esc(n.note)} · 不代表已进屋或验收。</div>`;
 if(page==='alarm')h=`<section class="hero"><h2 class="danger">正门触发防撬告警</h2><p>14:00 · 演示事件</p></section><div class="notice warn">请立即核实门口情况。此事件独立于普通施工消息托管，不自动认定已收工。</div>${btn('查看门口画面','live')}${btn('查看通知中心','notices','','secondary')}`;
 if(page==='events')h=`<div class="card">${state.entryEvents.length?state.entryEvents.map(n=>`<div class="deviceitem"><div class="entryhead"><span class="entry-tag">已开门</span><span class="entrytime">${esc(n.time)}</span></div><strong style="display:block">用户${esc(n.user)} · ${esc(n.method)}开锁成功</strong></div>`).join(''):'<div class="pad">暂无本次模拟进出记录，请在门锁旁选择用户及识别方式。</div>'}</div>`;
 
-if(page==='quickManage'){h=`<div class="quickmanage"><div class="livingsection">常用功能（长按拖动）</div><div class="homesquares">${state.quickOrder.map((k,i)=>quickTile(k,true,i<4)).join('')}</div></div>`}
+if(page==='quickManage'){h=`<div class="quickmanage"><div class="livingsection">常用功能（长按拖动）</div><div class="homesquares">${state.quickOrder.slice(0,4).map(k=>quickTile(k,true,true)).join('')}</div><div class="livingsection">其他功能（长按拖动）</div><div class="homesquares">${state.quickOrder.slice(4).map(k=>quickTile(k,true,false)).join('')}</div></div>`}
 if(page==='notices')h=`<div class="notice">普通抓拍不发即时推送。演示收工可在顶部切换阶段。</div><div class="card">${state.events.length?state.events.map((n,i)=>row(esc(n.type),esc(n.time+' · '+n.text),'notice',String(i))).join(''):'<div class="pad">暂无通知</div>'}</div>`;
 if(page==='flow'){h=`<section class="hero"><h2>页面交互主线</h2><p>六项痛点对应六个任务，操作结果门锁确认。</p></section>`;[['首页快捷卡','首次：设置；已创建：状态页'],['单页设置 → 管理员确认','门锁 / 施工日 / 时段 / 结束日期'],['门锁结果 → 装修首页','确认生效；失败重试'],['装修首页 → 三个任务','进出记录 / 搬运记录 → 抓拍详情 / 收工卡'],['临时变动 → 确认 → 设备结果','提前收工 / 暂停下次施工 / 恢复日程'],['门外长按0键2秒 → 本地收权 → 立即通知','现场提前收工推送一条，门锁状态写入文案'],['自动结束或提前收工 → 收工卡','收工推送一条；待处理项在收工卡内核实'],['结束装修 → 门锁退出','未确认：重试 / 近场；另查临时凭证'],['周末时光 → 设置 → 状态页','默认周六日 06:00—14:00；候选项可在原型中切换'],['静享睡眠 → 设置 → 状态页','默认工作日 22:30—07:00；安全告警不静音']].forEach(([t,d],i)=>h+=(i?'<div class="flowarrow">↓</div>':'')+`<div class="flowstep"><strong>${t}</strong><div class="sub">${d}</div></div>`);h+=`<div class="card"><button class="row" data-a="icons"><span class="grow"><strong>功能图标与切图</strong><div class="sub">iconfont 图标 · SVG / PNG 切图下载</div></span><span class="arrow">›</span></button></div>`}
 if(page==='icons'){h=`<section class="hero"><h2>iconfont 项目 · app-agent · 马卡龙重染</h2><p>在线 sprite 已内联进原型（离线可用）；切图可导出 SVG / PNG 512 / PNG 1024。</p></section><div class="card pad icotools"><button class="link" data-a="ifAll">下载全部 iconfont SVG</button><span class="mini">source: font_5251807</span></div><div class="icogrid">${ICONFONT.map(([k,n])=>`<div class="icocard"><div class="icoprev">${(()=>{const v=ifInner(k);return `<svg class="ifprev" viewBox="${v.vb}" aria-hidden="true">${v.html}</svg>`})()}</div><strong>${n}</strong><span class="mini">${k}</span><div class="dlrow"><button class="link" data-a="ifSVG" data-id="${k}">SVG</button><button class="link" data-a="ifPNG" data-id="${k}|512">PNG 512</button><button class="link" data-a="ifPNG" data-id="${k}|1024">PNG 1024</button></div></div>`).join('')}</div>`}
